@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-pulse-slow: pulseSlow 2s ease-in-out infinite;
+  --animate-rotate: rotate 4s linear infinite;
+
+  @keyframes pulseSlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-[#0a0f0a] text-white min-h-screen;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-[#0f1a0f];
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-emerald-400 to-teal-400 rounded-full;
+}
